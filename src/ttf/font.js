@@ -118,7 +118,9 @@ class Font {
             this.data = new TTFReader(options).read(buffer);
         } else if (options.type === 'woff') {
             buffer = woff2ttf(buffer, options);
-            this.data = new TTFReader(options).read(buffer);
+            this.data = new DataView(buffer).getUint32(0) === 0x4F54544F
+                ? otf2ttfobject(buffer, options)
+                : new TTFReader(options).read(buffer);
         } else if (options.type === 'woff2') {
             buffer = woff2tottf(buffer, options);
             this.data = new TTFReader(options).read(buffer);
